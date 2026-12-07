@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "node --env-file=.env --import tsx src/server.ts",
-    "build": "tsup src/server.ts --format esm --dts",
+    "build": "tsdown",
     "start": "node --env-file=.env dist/server.js",
     "test": "node --import tsx --test --experimental-test-coverage test/**/*.test.ts",
     "test:unit": "node --import tsx --test test/unit/**/*.test.ts",
@@ -37,14 +37,14 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
-    "@types/node": "^20.6.0",
-    "tsup": "^8.5.1",
+    "@types/node": "^24.19.4",
+    "tsdown": "^0.23.8",
     "tsx": "^4.23.15",
     "typescript": "^5.4.5",
     "wrangler": "^4.171.0"
   },
   "engines": {
-    "node": ">=20.6.0"
+    "node": ">=24.0.0"
   },
   "devEngines": {
     "packageManager": {
