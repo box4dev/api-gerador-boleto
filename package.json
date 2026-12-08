@@ -49,13 +49,8 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "^11.1.1",
+      "version": "^12.26.0",
       "onFail": "download"
-    }
-  },
-  "pnpm": {
-    "overrides": {
-      "zod": "^3.23.8"
     }
   }
 }
