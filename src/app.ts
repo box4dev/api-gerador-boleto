@@ -1,7 +1,7 @@
 import { swaggerUI } from '@hono/swagger-ui';
 import { OpenAPIHono } from '@hono/zod-openapi';
 import { HTTPException } from 'hono/http-exception';
-import { zodToJsonSchema } from 'zod-to-json-schema';
+import { z } from 'zod';
 import boletoRoutes from './routes/boleto.routes';
 import { gerarBoletoSchema } from './validators/boleto.validator';
 
@@ -17,7 +17,7 @@ app.route('/api/boleto', boletoRoutes);
  * Configuração da documentação OpenAPI com schema manual
  */
 const generateOpenApiSpec = () => {
-  const requestSchema = zodToJsonSchema(gerarBoletoSchema);
+  const requestSchema = z.toJSONSchema(gerarBoletoSchema);
 
   return {
     openapi: '3.0.0',
