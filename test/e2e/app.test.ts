@@ -121,6 +121,7 @@ describe('E2E: Fluxo de Geração de Boletos', () => {
       assert.strictEqual(res.status, 200);
       const body = await res.json();
       assert.strictEqual(body.info.title, 'API Gerador de Boletos');
+      assert.ok(body.paths['/api/boleto/generate']?.post, 'Deve documentar POST /api/boleto/generate');
     });
 
     // Cobre as linhas 33-34 (Swagger UI)
@@ -155,6 +156,32 @@ describe('E2E: Fluxo de Geração de Boletos', () => {
     it('deve usar err.message no log quando err.stack estiver ausente', async () => {
       const res = await app.request('/api/test/error-no-stack');
       assert.strictEqual(res.status, 500);
+    });
+
+    it('deve retornar 413 quando o payload exceder o limite de 16 KB', async () => {
+      const oversizedPayload = JSON.stringify({ cedente: 'a'.repeat(17 * 1024) });
+      const res = await app.request('/api/boleto/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: oversizedPayload,
+      });
+
+      assert.strictEqual(res.status, 413);
+      const body = await res.json();
+      assert.strictEqual(body.success, false);
+      assert.ok(body.message.includes('limite'));
+    });
+
+    it('deve incluir headers de segurança nas rotas da API', async () => {
+      const res = await app.request('/api/boleto/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({}),
+      });
+
+      assert.strictEqual(res.status, 200);
+      assert.strictEqual(res.headers.get('x-content-type-options'), 'nosniff');
+      assert.strictEqual(res.headers.get('x-frame-options'), 'SAMEORIGIN');
     });
   });
 });
