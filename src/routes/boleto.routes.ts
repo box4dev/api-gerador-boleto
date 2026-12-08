@@ -6,22 +6,26 @@ const router = new OpenAPIHono();
 const boletoService = new BoletoService();
 
 /**
- * Schema de exemplo para a resposta na documentação
+ * Schema da resposta alinhado ao contrato BoletoJsonOutput do @box4dev/gerador-boleto v2
  */
-const boletoResponseSchema = z.object({
-  codigoBarras: z.string(),
-  linhaDigitavel: z.string(),
-  banco: z.string(),
-  codigoBanco: z.string(),
-  dataEmissao: z.string(),
-  dataVencimento: z.string(),
-  valorDocumento: z.number(),
-});
-
-/**
- * Tipo inferido do schema de resposta para evitar o uso de 'any'
- */
-type BoletoResponse = z.infer<typeof boletoResponseSchema>;
+const boletoResponseSchema = z
+  .object({
+    banco: z.enum(['bradesco', 'santander', 'caixa', 'itau']),
+    codigoBanco: z.string(),
+    codigoBarras: z.string(),
+    linhaDigitavel: z.string(),
+    dataEmissao: z.string(),
+    dataVencimento: z.string(),
+    valorDocumento: z.union([z.number(), z.string()]),
+    nossoNumero: z.union([z.number(), z.string()]),
+    nossoNumeroDv: z.number(),
+    agencia: z.union([z.number(), z.string()]),
+    codigoCedente: z.union([z.number(), z.string()]),
+    carteira: z.union([z.number(), z.string()]),
+    localPagamento: z.string(),
+    instrucoesPagamento: z.string(),
+  })
+  .catchall(z.union([z.string(), z.number(), z.boolean(), z.null()]).optional());
 
 const errorResponseSchema = z.object({
   success: z.boolean(),
@@ -96,7 +100,7 @@ const generateRoute = createRoute({
 router.openapi(generateRoute, (c) => {
   const validatedParams = c.req.valid('json');
   const boletoData = boletoService.generateBoleto(validatedParams);
-  return c.json(boletoData as BoletoResponse, 200);
+  return c.json(boletoData, 200);
 });
 
 export default router;

@@ -1,5 +1,5 @@
-import { swaggerUI } from '@hono/swagger-ui';
 import { OpenAPIHono } from '@hono/zod-openapi';
+import { Scalar } from '@scalar/hono-api-reference';
 import { bodyLimit } from 'hono/body-limit';
 import { HTTPException } from 'hono/http-exception';
 import { secureHeaders } from 'hono/secure-headers';
@@ -47,8 +47,17 @@ app.doc('/openapi.json', {
   },
 });
 
-// Endpoint para a interface visual do Swagger
-app.get('/swagger', swaggerUI({ url: '/openapi.json' }));
+// Endpoint para a interface interativa do Scalar API Reference
+app.get(
+  '/docs',
+  Scalar({
+    url: '/openapi.json',
+    pageTitle: 'API Gerador de Boletos — Docs',
+  }),
+);
+
+// Mantém compatibilidade com links antigos de /swagger
+app.get('/swagger', (c) => c.redirect('/docs', 301));
 
 /**
  * Handler Global de Erros

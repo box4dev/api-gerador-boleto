@@ -28,10 +28,10 @@
   "author": "Box4Dev",
   "license": "MIT",
   "dependencies": {
-    "@box4dev/gerador-boleto": "^1.0.1",
+    "@box4dev/gerador-boleto": "^2.0.0",
     "@hono/node-server": "^2.1.11",
-    "@hono/swagger-ui": "^0.6.3",
     "@hono/zod-openapi": "^1.6.4",
+    "@scalar/hono-api-reference": "^0.12.30",
     "hono": "^4.13.23",
     "zod": "^4.6.7"
   },

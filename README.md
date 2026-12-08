@@ -18,7 +18,7 @@
 
 A API está disponível publicamente para testes e integração:
 
-- **Documentação Interativa (Swagger UI):** [https://api.box4.dev/swagger](https://api.box4.dev/swagger)
+- **Documentação Interativa (Scalar):** [https://api.box4.dev/docs](https://api.box4.dev/docs)
 - **Contrato OpenAPI (JSON):** [https://api.box4.dev/openapi.json](https://api.box4.dev/openapi.json)
 - **Healthcheck:** `https://api.box4.dev/health`
 - **Endpoint de Geração:** `https://api.box4.dev/api/boleto/generate`

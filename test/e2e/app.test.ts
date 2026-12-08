@@ -127,11 +127,21 @@ describe('E2E: Fluxo de Geração de Boletos', () => {
       );
     });
 
-    // Cobre as linhas 33-34 (Swagger UI)
-    it('deve carregar a interface visual do Swagger', async () => {
-      const res = await app.request('/swagger');
+    // Interface visual do Scalar API Reference
+    it('deve carregar a interface visual do Scalar em /docs', async () => {
+      const res = await app.request('/docs');
       assert.strictEqual(res.status, 200);
-      assert.ok((await res.text()).includes('swagger-ui'), 'Deve conter elementos do Swagger UI');
+      assert.ok(
+        (await res.text()).toLowerCase().includes('scalar'),
+        'Deve conter elementos do Scalar API Reference',
+      );
+    });
+
+    // Compatibilidade de redirecionamento do antigo /swagger
+    it('deve redirecionar /swagger para /docs', async () => {
+      const res = await app.request('/swagger');
+      assert.strictEqual(res.status, 301);
+      assert.strictEqual(res.headers.get('location'), '/docs');
     });
 
     // Cobre o branch de HTTPException no app.onError

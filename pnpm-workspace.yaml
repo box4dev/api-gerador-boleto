@@ -1,3 +1,5 @@
 allowBuilds:
   esbuild: true
   workerd: true
+minimumReleaseAgeExclude:
+  - '@box4dev/gerador-boleto@2.0.0'
