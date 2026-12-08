@@ -36,6 +36,7 @@ jobs:
 
       - name: Quality (Biome & Typecheck)
         run: |
+          pnpm run typecheck
           pnpm run biome:ci
 
       - name: Testes
