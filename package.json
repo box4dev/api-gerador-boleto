@@ -40,7 +40,7 @@
     "@types/node": "^24.19.4",
     "tsdown": "^0.23.8",
     "typescript": "^7.0.2",
-    "wrangler": "^4.171.0"
+    "wrangler": "^4.171.1"
   },
   "engines": {
     "node": ">=24.0.0"
