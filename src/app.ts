@@ -1,6 +1,8 @@
 import { swaggerUI } from '@hono/swagger-ui';
 import { OpenAPIHono } from '@hono/zod-openapi';
+import { bodyLimit } from 'hono/body-limit';
 import { HTTPException } from 'hono/http-exception';
+import { secureHeaders } from 'hono/secure-headers';
 import { z } from 'zod';
 import boletoRoutes from './routes/boleto.routes';
 import { gerarBoletoSchema } from './validators/boleto.validator';
@@ -9,6 +11,24 @@ import { gerarBoletoSchema } from './validators/boleto.validator';
  * Initializes and configures the Hono application.
  */
 const app = new OpenAPIHono();
+
+// Middlewares de segurança nas rotas da API
+app.use('/api/*', secureHeaders());
+app.use(
+  '/api/*',
+  bodyLimit({
+    maxSize: 16 * 1024, // 16 KB
+    onError: (c) => {
+      return c.json(
+        {
+          success: false,
+          message: 'O corpo da requisição excede o limite máximo permitido.',
+        },
+        413,
+      );
+    },
+  }),
+);
 
 // Rotas da API
 app.route('/api/boleto', boletoRoutes);
@@ -113,7 +133,7 @@ app.get('/swagger', swaggerUI({ url: '/openapi.json' }));
  * Diferencia erros de entrada (Client-side) de erros inesperados (Server-side)
  */
 app.onError((err, c) => {
-  const isTest = process.env.NODE_ENV === 'test';
+  const isTest = typeof process !== 'undefined' && process.env?.NODE_ENV === 'test';
 
   // 1. Identifica JSON malformado (Erro de Sintaxe do Cliente)
   if (err instanceof SyntaxError && err.message.includes('JSON')) {
