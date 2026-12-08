@@ -1,6 +1,7 @@
 {
   "name": "api-gerador-boleto",
   "version": "2.0.0",
+  "private": true,
   "description": "API para geração de dados de boleto utilizando @box4dev/gerador-boleto",
   "main": "dist/server.js",
   "type": "module",
