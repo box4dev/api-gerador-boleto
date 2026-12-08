@@ -3,7 +3,7 @@
 Obrigado por usar o `api-gerador-boleto`! Se você precisar de ajuda, aqui estão os canais recomendados:
 
 ## 🔍 Perguntas Frequentes (FAQ)
-Antes de pedir ajuda, verifique se sua dúvida já não foi respondida no [README](./README.md) ou nas [Issues](https://github.com/box4dev/api-gerador-boleto/issues) do projeto.
+Antes de pedir ajuda, verifique se sua dúvida já não foi respondida no [README](../README.md) ou nas [Issues](https://github.com/box4dev/api-gerador-boleto/issues) do projeto.
 
 ## 🐛 Reportando Problemas
 Se você encontrou um bug ou algo não está funcionando como deveria, por favor abra uma [Issue de Bug](https://github.com/box4dev/api-gerador-boleto/issues/new?template=bug_report.yml).
@@ -12,7 +12,7 @@ Se você encontrou um bug ou algo não está funcionando como deveria, por favor
 Para novas ideias ou discussões gerais, use as [GitHub Discussions](https://github.com/box4dev/api-gerador-boleto/discussions) (se habilitadas) ou abra uma [Issue de Feature](https://github.com/box4dev/api-gerador-boleto/issues/new?template=feature_request.yml).
 
 ## ✉️ Contato Comercial
-Para assuntos relacionados à marca `box4.dev` ou parcerias, entre em contato via [contact@box4.dev].
+Para assuntos relacionados à marca `box4.dev` ou parcerias, entre em contato via [contact@box4.dev](mailto:contact@box4.dev).
 
 ---
 

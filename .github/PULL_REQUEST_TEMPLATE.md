@@ -19,6 +19,8 @@ Fixes #
 ## Checklist
 <!-- Marque todas as caixas que se aplicam com um [x] -->
 - [ ] O meu código segue o estilo do projeto (`pnpm run biome:ci`).
+- [ ] A verificação de tipos passa sem erros (`pnpm run typecheck`).
+- [ ] O build conclui sem erros (`pnpm run build`).
 - [ ] Adicionei testes que cobrem as minhas mudanças.
 - [ ] Todos os testes (novos e existentes) estão passando (`pnpm run test`).
 - [ ] Atualizei a documentação apropriadamente (se necessário).

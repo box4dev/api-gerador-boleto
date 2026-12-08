@@ -12,7 +12,7 @@ body:
     attributes:
       label: Dados que causou o erro
       description: Com quais dados você estava tentando gerar o boleto? (Ex: banco, dataEmissao, dataVencimento, valorDocumento, nossoNumero, agencia, codigoCedente, carteira)
-      placeholder: "Ex: banco: 'itau', dataEmissao: 14/05/2026, dataVencimento: 21/05/2026, valorDocumento: 83297, nossoNumero: '30672934', agencia: '3907', codigoCedente: '69608', carteira: '109'"
+      placeholder: "Ex: banco: 'itau', dataEmissao: '2026-05-14', dataVencimento: '2026-05-21', valorDocumento: 83297, nossoNumero: '30672934', agencia: '3907', codigoCedente: '69608', carteira: '109'"
     validations:
       required: true
   - type: dropdown
@@ -45,8 +45,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Versão da Biblioteca
-      placeholder: "Ex: 1.0.0"
+      label: Versão da API
+      placeholder: "Ex: 2.0.0"
     validations:
       required: false
   - type: textarea

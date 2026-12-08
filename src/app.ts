@@ -40,7 +40,7 @@ app.route('/api/boleto', boletoRoutes);
 app.doc('/openapi.json', {
   openapi: '3.0.0',
   info: {
-    version: '1.0.0',
+    version: '2.0.0',
     title: 'API Gerador de Boletos',
     description:
       'API para geração de dados de boletos bancários (Linha digitável e Código de Barras)',

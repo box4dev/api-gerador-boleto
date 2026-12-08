@@ -18,10 +18,9 @@ Ideias para novos bancos ou melhorias de performance são sempre bem-vindas! Abr
 2. Crie uma branch para sua alteração: `git checkout -b feature/novo-banco`.
 3. Instale as dependências: `pnpm install`.
 4. Faça suas alterações.
-5. **Garanta que os testes passem**: `pnpm test`.
-6. Se adicionou algo novo, adicione um teste correspondente em `src/test/[nome].test.ts`.
-7. Rode o lint para garantir o estilo de código: `biome lint`.
-8. Envie o Pull Request!
+5. **Garanta que os testes, tipos e lint passem**: `pnpm run typecheck && pnpm run biome:ci && pnpm test`.
+6. Se adicionou algo novo, adicione um teste correspondente em `test/unit/` ou `test/e2e/`.
+7. Envie o Pull Request!
 
 ## Padrão de Commits
 
@@ -58,17 +57,17 @@ cd api-gerador-boleto
 pnpm install
 
 # Inicie os testes em modo watch
-pnpm test
+pnpm run test:watch
 ```
 
-Recomenda-se [pnpm](https://pnpm.io/) (`corepack enable` + versão em `packageManager` no `package.json`). Também funciona com npm.
+Requisitos: **Node.js 24+** e **[pnpm 12+](https://pnpm.io/)** (gerenciado via `devEngines.packageManager` no `package.json`).
 
 ```bash
 pnpm install
+pnpm run typecheck
+pnpm run biome:ci
 pnpm run build
-pnpm run test
+pnpm test
 ```
-
-Scripts de smoke (após `pnpm build` ou `npm run build`):
 
 Agradecemos sua colaboração!

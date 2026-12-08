@@ -16,6 +16,10 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: "development"
+    # Mantém @types/node alinhado ao Node 24 definido em engines.node
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
