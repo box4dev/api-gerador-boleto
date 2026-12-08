@@ -3,7 +3,7 @@ import { OpenAPIHono } from '@hono/zod-openapi';
 import { bodyLimit } from 'hono/body-limit';
 import { HTTPException } from 'hono/http-exception';
 import { secureHeaders } from 'hono/secure-headers';
-import boletoRoutes from './routes/boleto.routes';
+import boletoRoutes from './routes/boleto.routes.ts';
 
 /**
  * Initializes and configures the Hono application.
@@ -27,6 +27,11 @@ app.use(
     },
   }),
 );
+
+// Healthcheck
+app.get('/health', (c) => {
+  return c.json({ status: 'ok' });
+});
 
 // Rotas da API
 app.route('/api/boleto', boletoRoutes);

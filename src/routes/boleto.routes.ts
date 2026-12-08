@@ -1,6 +1,6 @@
 import { createRoute, OpenAPIHono, z } from '@hono/zod-openapi';
-import { BoletoService } from '../services/boleto.service';
-import { gerarBoletoSchema } from '../validators/boleto.validator';
+import { BoletoService } from '../services/boleto.service.ts';
+import { gerarBoletoSchema } from '../validators/boleto.validator.ts';
 
 const router = new OpenAPIHono();
 const boletoService = new BoletoService();
@@ -23,6 +23,11 @@ const boletoResponseSchema = z.object({
  */
 type BoletoResponse = z.infer<typeof boletoResponseSchema>;
 
+const errorResponseSchema = z.object({
+  success: z.boolean(),
+  message: z.string(),
+});
+
 const generateRoute = createRoute({
   method: 'post',
   path: '/generate',
@@ -34,6 +39,16 @@ const generateRoute = createRoute({
       content: {
         'application/json': {
           schema: gerarBoletoSchema,
+          example: {
+            banco: 'itau',
+            dataEmissao: '2026-05-14',
+            dataVencimento: '2026-05-21',
+            valorDocumento: 10000,
+            nossoNumero: '123456789',
+            agencia: '1234',
+            codigoCedente: '12345',
+            carteira: '175',
+          },
         },
       },
     },
@@ -43,9 +58,34 @@ const generateRoute = createRoute({
       content: {
         'application/json': {
           schema: boletoResponseSchema,
+          example: {
+            codigoBarras: '34191592000000100001000123456789017500000000000',
+            linhaDigitavel: '34191.00012 00000.10001 01234.567890 1 75100000000000',
+            banco: 'itau',
+            codigoBanco: '341',
+            dataEmissao: '2026-05-14',
+            dataVencimento: '2026-05-21',
+            valorDocumento: 10000,
+          },
         },
       },
       description: 'Boleto gerado com sucesso',
+    },
+    400: {
+      content: {
+        'application/json': {
+          schema: errorResponseSchema,
+        },
+      },
+      description: 'Parâmetros inválidos ou JSON malformado',
+    },
+    413: {
+      content: {
+        'application/json': {
+          schema: errorResponseSchema,
+        },
+      },
+      description: 'Corpo da requisição excede o limite máximo permitido (16 KB)',
     },
   },
 });

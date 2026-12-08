@@ -1,7 +1,7 @@
 import assert from 'node:assert';
 import { describe, it } from 'node:test';
 import { HTTPException } from 'hono/http-exception';
-import app from '../../src/app';
+import app from '../../src/app.ts';
 
 // Define o ambiente como teste para silenciar logs no src/app.ts
 process.env.NODE_ENV = 'test';
@@ -12,7 +12,7 @@ describe('E2E: Fluxo de Geração de Boletos', () => {
   app.get('/api/test/error-500', () => {
     throw new Error('Simulated Crash');
   });
-  
+
   app.get('/api/test/http-exception', () => {
     throw new HTTPException(418, { message: 'Teapot' });
   });
@@ -121,7 +121,10 @@ describe('E2E: Fluxo de Geração de Boletos', () => {
       assert.strictEqual(res.status, 200);
       const body = await res.json();
       assert.strictEqual(body.info.title, 'API Gerador de Boletos');
-      assert.ok(body.paths['/api/boleto/generate']?.post, 'Deve documentar POST /api/boleto/generate');
+      assert.ok(
+        body.paths['/api/boleto/generate']?.post,
+        'Deve documentar POST /api/boleto/generate',
+      );
     });
 
     // Cobre as linhas 33-34 (Swagger UI)
@@ -170,6 +173,13 @@ describe('E2E: Fluxo de Geração de Boletos', () => {
       const body = await res.json();
       assert.strictEqual(body.success, false);
       assert.ok(body.message.includes('limite'));
+    });
+
+    it('deve responder ok no endpoint GET /health', async () => {
+      const res = await app.request('/health');
+      assert.strictEqual(res.status, 200);
+      const body = await res.json();
+      assert.strictEqual(body.status, 'ok');
     });
 
     it('deve incluir headers de segurança nas rotas da API', async () => {

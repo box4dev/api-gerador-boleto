@@ -20,6 +20,7 @@ A API está disponível publicamente para testes e integração:
 
 - **Documentação Interativa (Swagger UI):** [https://api.box4.dev/swagger](https://api.box4.dev/swagger)
 - **Contrato OpenAPI (JSON):** [https://api.box4.dev/openapi.json](https://api.box4.dev/openapi.json)
+- **Healthcheck:** `https://api.box4.dev/health`
 - **Endpoint de Geração:** `https://api.box4.dev/api/boleto/generate`
 
 ## Características
@@ -34,7 +35,25 @@ Gera linha digitável e código de barras (44 dígitos) para os bancos:
 
 ## Requisitos
 
-- Node.js **20** ou superior
+- Node.js **24** ou superior
+- pnpm **12** ou superior
+
+## Desenvolvimento Local
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Outros comandos úteis:
+
+```bash
+pnpm test          # Testes unitários e E2E com cobertura
+pnpm typecheck     # Verificação de tipos (TypeScript)
+pnpm biome:ci      # Lint e formatação (Biome)
+pnpm build         # Build ESM + declarações de tipo (tsdown)
+pnpm exec wrangler dev  # Simulação local no Cloudflare Workers
+```
 
 
 
@@ -44,7 +63,7 @@ Todos os campos são opcionais.
 Caso não sejam informados, o banco e os valores de entrada serão escolhidos aleatoriamente
 
 
-### Sem imformar parâmetros
+### Sem informar parâmetros
 
 ```bash
 curl -X POST http://localhost:3000/api/boleto/generate \
@@ -114,7 +133,7 @@ curl -X POST http://localhost:3000/api/boleto/generate \
 ```bash
 curl -X POST http://localhost:3000/api/boleto/generate \
      -H "Content-Type: application/json" \
-     -d '{"banco": "caixa", "dataEmissao": "2026-05-13T00:00:00.000Z", "dataVencimento": "2026-05-18T00:00:00.000Z", "valorDocumento": 88800, "nossoNumero": "12345678987654321", "agencia": "1234", "codigoCedente": "654321", "carteira": "14", "localPagamento": "Local Teste", "numeroDocumento": "999888", "cedente": "Empresa Teste LTDA", "cedenteCnpj": "54811186000198", "instrucoesPagamento": "Instrução Teste", "identificadorEmissao": "4"}'
+     -d '{"banco": "caixa", "dataEmissao": "2026-05-13", "dataVencimento": "2026-05-18", "valorDocumento": 88800, "nossoNumero": "12345678987654321", "agencia": "1234", "codigoCedente": "654321", "carteira": "14", "localPagamento": "Local Teste", "numeroDocumento": "999888", "cedente": "Empresa Teste LTDA", "cedenteCnpj": "54811186000198", "instrucoesPagamento": "Instrução Teste", "identificadorEmissao": "4"}'
 ```
 
 ## Contribuição

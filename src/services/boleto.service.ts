@@ -1,5 +1,5 @@
 import { gerarBoleto } from '@box4dev/gerador-boleto';
-import type { GerarBoletoInput } from '../validators/boleto.validator';
+import type { GerarBoletoInput } from '../validators/boleto.validator.ts';
 
 /**
  * Service layer for boleto generation.

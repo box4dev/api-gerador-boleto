@@ -1,7 +1,7 @@
 import assert from 'node:assert';
 import { describe, it } from 'node:test';
 // Importamos o schema diretamente para testar a lógica de validação sem HTTP
-import { gerarBoletoSchema } from '../../src/validators/boleto.validator';
+import { gerarBoletoSchema } from '../../src/validators/boleto.validator.ts';
 
 describe('Unit: Boleto Validator', () => {
   it('deve aceitar um payload válido e completo', () => {
