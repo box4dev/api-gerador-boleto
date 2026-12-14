@@ -35,7 +35,7 @@ Gera linha digitável e código de barras (44 dígitos) para os bancos:
 
 ## Requisitos
 
-- Node.js **24** ou superior
+- Node.js **26** ou superior
 - pnpm **12** ou superior
 
 ## Desenvolvimento Local

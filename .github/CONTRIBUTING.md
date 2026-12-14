@@ -60,7 +60,7 @@ pnpm install
 pnpm run test:watch
 ```
 
-Requisitos: **Node.js 24+** e **[pnpm 12+](https://pnpm.io/)** (gerenciado via `devEngines.packageManager` no `package.json`).
+Requisitos: **Node.js 26+** e **[pnpm 12+](https://pnpm.io/)** (gerenciado via `devEngines.packageManager` no `package.json`).
 
 ```bash
 pnpm install
