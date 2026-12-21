@@ -190,16 +190,16 @@ importers:
         version: 2.0.0
       '@hono/node-server':
         specifier: ^2.1.13
-        version: 2.1.13(hono@5.0.2)
+        version: 2.1.13(hono@5.0.3)
       '@hono/zod-openapi':
         specifier: ^1.6.4
-        version: 1.6.4(hono@5.0.2)(zod@4.6.7)
+        version: 1.6.4(hono@5.0.3)(zod@4.6.7)
       '@scalar/hono-api-reference':
         specifier: ^0.12.34
-        version: 0.12.34(hono@5.0.2)
+        version: 0.12.34(hono@5.0.3)
       hono:
-        specifier: ^5.0.2
-        version: 5.0.2
+        specifier: ^5.0.3
+        version: 5.0.3
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -1179,8 +1179,8 @@ packages:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
 
-  hono@5.0.2:
-    resolution: {integrity: sha512-vaAqPgcBs82Oe037YZbFX8gzufCZ6iUQWuRRbAdOI1Gw2CWXaJ0Ytdi0BAFyiKfMn6t7HimkOWtpldE9ne547w==}
+  hono@5.0.3:
+    resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
     engines: {node: '>=22.12.0'}
 
   hookable@6.1.2:
@@ -1629,21 +1629,21 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@hono/node-server@2.1.13(hono@5.0.2)':
+  '@hono/node-server@2.1.13(hono@5.0.3)':
     dependencies:
-      hono: 5.0.2
+      hono: 5.0.3
 
-  '@hono/zod-openapi@1.6.4(hono@5.0.2)(zod@4.6.7)':
+  '@hono/zod-openapi@1.6.4(hono@5.0.3)(zod@4.6.7)':
     dependencies:
       '@asteasolutions/zod-to-openapi': 9.1.0(zod@4.6.7)
-      '@hono/zod-validator': 0.9.1(hono@5.0.2)(zod@4.6.7)
-      hono: 5.0.2
+      '@hono/zod-validator': 0.9.1(hono@5.0.3)(zod@4.6.7)
+      hono: 5.0.3
       openapi3-ts: 4.5.0
       zod: 4.6.7
 
-  '@hono/zod-validator@0.9.1(hono@5.0.2)(zod@4.6.7)':
+  '@hono/zod-validator@0.9.1(hono@5.0.3)(zod@4.6.7)':
     dependencies:
-      hono: 5.0.2
+      hono: 5.0.3
       zod: 4.6.7
 
   '@img/colour@1.1.0': {}
@@ -1840,10 +1840,10 @@ snapshots:
 
   '@scalar/helpers@0.21.5': {}
 
-  '@scalar/hono-api-reference@0.12.34(hono@5.0.2)':
+  '@scalar/hono-api-reference@0.12.34(hono@5.0.3)':
     dependencies:
       '@scalar/client-side-rendering': 0.4.33
-      hono: 5.0.2
+      hono: 5.0.3
 
   '@scalar/schemas@0.25.0':
     dependencies:
@@ -2129,7 +2129,7 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  hono@5.0.2: {}
+  hono@5.0.3: {}
 
   hookable@6.1.2: {}
 
